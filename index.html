@@ -241,6 +241,7 @@ if(speechSupported&&typeof speechSynthesisApi.getVoices==='function'){
   const updateSpeechVoices=()=>{speechVoices=speechSynthesisApi.getVoices()||[]};
   updateSpeechVoices();
   if(typeof speechSynthesisApi.addEventListener==='function')speechSynthesisApi.addEventListener('voiceschanged',updateSpeechVoices);
+  else speechSynthesisApi.onvoiceschanged=updateSpeechVoices;
 }
 const commonsFile=title=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(title).replace(/%20/g,'_');
 const cc0='https://creativecommons.org/publicdomain/zero/1.0/';
@@ -337,7 +338,12 @@ function createAnimalUtterance(name,language,id){
   const utterance=new SpeechUtterance(name);
   utterance.lang=language;
   const voice=speechVoices.find(item=>typeof item.lang==='string'&&item.lang.toLowerCase().startsWith(language.slice(0,2)));
-  if(voice)utterance.voice=voice;
+  const fallbackVoice=voice||speechVoices.find(item=>item.default)||speechVoices[0];
+  if(fallbackVoice){
+    utterance.voice=fallbackVoice;
+    if(!voice&&typeof fallbackVoice.lang==='string')utterance.lang=fallbackVoice.lang;
+  }
+  utterance.volume=1;
   utterance.onerror=event=>{
     if(id!==playbackId||event.error==='canceled'||event.error==='interrupted')return;
     console.error('Unable to speak animal name.',event.error);
@@ -356,9 +362,9 @@ function playAnimal(uk,en){
     const englishName=createAnimalUtterance(en,'en-US',id);
     englishName.onend=()=>{if(id===playbackId&&animalSoundsEnabled)playAnimalSound(uk,en,id)};
     try{
+      if(typeof speechSynthesisApi.resume==='function')speechSynthesisApi.resume();
       speechSynthesisApi.speak(ukrainianName);
       speechSynthesisApi.speak(englishName);
-      if(typeof speechSynthesisApi.resume==='function')speechSynthesisApi.resume();
     }catch(error){
       console.error('Unable to start animal name speech.',error);
       pronunciationStatus.textContent='Не вдалося озвучити назви. Перевірте гучність і налаштування озвучення пристрою.';
