@@ -51,15 +51,16 @@ footer{padding:56px 0 56px;color:var(--muted);font-size:15px;text-align:center}
 .order-links a{display:inline-block;margin:10px 5px 0;padding:9px 16px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px}
 .order-links a:hover{background:var(--cobalt)}
 @media(max-width:800px){.hero,.print,.how{grid-template-columns:1fr}.hero{gap:32px}.btn.alt{margin:10px 0 0}}
+@media(max-width:600px){.task-challenge{padding:0 16px 18px}.task-challenge .sub{margin-bottom:12px}.task-progress{margin:12px 0 6px}.task-progress-label{margin-bottom:5px}.tasks{gap:12px;margin-top:16px}.task-level{padding:16px}.task-level h3{margin-bottom:12px;font-size:18px}.task-category{margin-bottom:14px!important}.task-category h4{margin-bottom:6px}.task-item{margin-bottom:2px}.task-item label{gap:8px;padding:5px 6px;border-radius:8px}.task-item input{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){.game summary::after{transition:none}.card.flip{animation:none}html{scroll-behavior:auto}}
 .sub{margin:0 0 36px;color:var(--muted);font-size:19px}
 .games{display:grid;gap:16px;max-width:760px}
 .game{background:rgba(255,255,255,.6);border-radius:18px;transition:background .2s}
 .game[open]{background:#fff}
-.game summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 32px;font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;line-height:1.25;border-radius:18px}
-.game summary::-webkit-details-marker{display:none}
-.game summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--cobalt);border-bottom:3px solid var(--cobalt);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
-.game[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.game>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 32px;font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;line-height:1.25;border-radius:18px}
+.game>summary::-webkit-details-marker{display:none}
+.game>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--cobalt);border-bottom:3px solid var(--cobalt);transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s}
+.game[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .game p{margin:0;padding:0 32px 30px;line-height:1.65;font-size:17px;max-width:36em}
 .game .pronunciation-hint{display:block;margin-top:12px;padding:10px 14px;border-left:4px solid var(--cobalt);border-radius:8px;background:rgba(168,224,216,.5)}
 .pronunciation{padding:0 0 28px}
@@ -68,6 +69,11 @@ footer{padding:56px 0 56px;color:var(--muted);font-size:15px;text-align:center}
 .pronunciation-animal:hover{transform:translateY(-1px);filter:brightness(.95)}
 .pronunciation-animal:disabled{opacity:.55;cursor:not-allowed}
 .pronunciation-status{min-height:1.5em;margin:8px 32px 0!important;padding:0!important;color:var(--muted);font-size:14px!important}
+.audio-credits{margin:16px 32px 0;font-size:13px}
+.audio-credits summary{cursor:pointer;font-weight:700;color:var(--muted)}
+.audio-credits ul{margin:8px 0;padding-left:1.2em}
+.audio-credits li{margin:4px 0}
+.audio-credits a{color:var(--cobalt)}
 .task-challenge{padding:0 32px 28px}
 .task-challenge p{padding:0;max-width:none}
 .task-challenge .sub{margin:0 0 20px;font-size:17px}
@@ -206,7 +212,7 @@ draw();
 
 const G=[
 ['1. 💬 Розкажи','Розкладіть картки запитаннями догори або роздайте їх гравцям. Якщо дітей більше ніж троє, кожен обирає картку й відповідає на її запитання. Якщо дітей троє або менше, можете витягнути одну картку, щоб усі по черзі відповіли на її запитання.'],
-['2. 🐾 Вивчаємо тваринок','Для малюків розглядайте картки по одній: називайте тваринку й просіть повторити її назву. <strong class="pronunciation-hint">Натисніть на тваринку нижче, щоб почути, як її назва вимовляється англійською.</strong> Обговоріть, де вона живе, що їсть і які звуки видає.'],
+['2. 🐾 Вивчаємо тваринок','Для малюків розглядайте картки по одній: називайте тваринку й просіть повторити її назву. <strong class="pronunciation-hint">Натисніть на тваринку: спершу почуєте її назву українською, потім англійською, а для 28 із 56 тваринок — ще й справжній звук. Шукайте значок 🔊.</strong> Обговоріть, де вона живе, що їсть і які звуки видає.'],
 ['3. Хто зник?','Розклади 5–8 карток і запам’ятай їх. Заплющ очі, а дорослий прибере одну картку. Яка тваринка зникла?'],
 ['4. Пантоміма','Покажи тваринку без слів або лише звуками, які вона видає. Інші вгадують, хто це.'],
 ['5. Вгадай, хто я','Витягни картку, не дивлячись на неї, і покажи іншим. Став питання, на які можна відповісти лише «так» чи «ні»: «Я маю роги?», «У мене є крила?». Вгадай, яка ти тваринка.'],
@@ -221,47 +227,137 @@ const T=[
 ['Що ти знаєш про тварин',['Розділи тваринок на свійських і диких.','Знайди тих, хто живе в Україні.','Знайди тих, хто живе там, де дуже холодно.','Знайди тих, хто живе в жарких країнах.','Знайди тих, хто вміє плавати.','Знайди птахів.','Знайди тих, хто спить усю зиму.','Знайди тих, хто живе в норі.','Збери всіх тваринок, яких можна побачити на фермі.','Збери всю котячу родину.','Збери всіх ведмедів.','Знайди тварин, які стрибають.','Знайди всіх тварин, яких ти бачив на власні очі.','Знайди тваринок, які їдять траву.','Знайди чорно-білих тваринок.','Знайди дитинчат (гусеня, курча, каченя) і придумай, як звуть дитинчат інших тваринок.','Знайди тварин, які їдять горішки.','Знайди тварин, які живуть на деревах.','Знайди тварин, які живуть у воді.']],
 ['Слова і букви',['Знайди всіх тваринок на букву «К».','Розклади кілька карток за алфавітом.','Знайди тваринку з найкоротшою і з найдовшою назвою.','Знайди тваринок, які схоже звучать англійською та українською.','Знайди всіх тваринок, назва яких починається на голосну букву.','Знайди тваринок, назва яких англійською складається з 3-х букв.','Знайди тваринок, назва яких закінчується на Ь.','Знайди тварин, у назві яких є буква Б.']]];
 const taskChallenge='<details class="game task-game" name="games"><summary>10. 🧩 50 завдань</summary><div class="task-challenge"><p class="sub">Виконуй завдання, відмічай їх і стеж за своїм прогресом. Рівні складності орієнтовні.</p><div class="task-progress"><label class="task-progress-label" id="task-progress-label" for="task-progress">Виконано 0 із 50 завдань</label><progress id="task-progress" max="50" value="0">0%</progress></div><p class="task-storage-status" id="task-storage-status" role="status" aria-live="polite"></p><div class="tasks" id="tasks"></div></div></details>';
-const gameItems=G.map((g,i)=>'<details class="game" name="games"><summary>'+g[0]+'</summary><p>'+g[1]+'</p>'+(i===1?'<div class="pronunciation"><div class="pronunciation-animals" id="animal-pronunciation" role="group" aria-label="Натисніть на тваринку, щоб почути її англійську назву"></div><p class="pronunciation-status" id="pronunciation-status" role="status" aria-live="polite"></p></div>':'')+'</details>');
+const gameItems=G.map((g,i)=>'<details class="game" name="games"><summary>'+g[0]+'</summary><p>'+g[1]+'</p>'+(i===1?'<div class="pronunciation"><div class="pronunciation-animals" id="animal-pronunciation" role="group" aria-label="Натисніть на тваринку, щоб почути її назву українською, англійською і, де доступно, звук"></div><p class="pronunciation-status" id="pronunciation-status" role="status" aria-live="polite"></p><details class="audio-credits"><summary>Джерела й ліцензії звуків</summary><ul id="audio-credits-list"></ul></details></div>':'')+'</details>');
 gameItems.push(taskChallenge);
 document.getElementById('games').innerHTML=gameItems.join('');
 const animalButtons=document.getElementById('animal-pronunciation');
 const pronunciationStatus=document.getElementById('pronunciation-status');
 const speechSupported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
-let activeUtterance;
-function speakAnimal(name){
-  if(!speechSupported)return;
-  const utterance=new SpeechSynthesisUtterance(name);
-  utterance.lang='en-US';
-  const englishVoice=speechSynthesis.getVoices().find(voice=>voice.lang.toLowerCase().startsWith('en'));
-  if(englishVoice)utterance.voice=englishVoice;
-  activeUtterance=utterance;
-  utterance.onend=()=>{
-    if(activeUtterance===utterance)pronunciationStatus.textContent='Прослухано: '+name;
+const commonsFile=title=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(title).replace(/%20/g,'_');
+const cc0='https://creativecommons.org/publicdomain/zero/1.0/';
+const ccBy4='https://creativecommons.org/licenses/by/4.0/';
+const ccBySa4='https://creativecommons.org/licenses/by-sa/4.0/';
+const ccBySa3='https://creativecommons.org/licenses/by-sa/3.0/';
+const publicDomain='https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain';
+const animalSounds={
+  Cat:{src:'assets/sounds/cat.wav',clipSeconds:1.6,title:'Meow of a Siamese cat - freemaster2.wav',creator:'freemaster2',source:commonsFile('Meow of a Siamese cat - freemaster2.wav'),license:'CC0',licenseUrl:cc0},
+  Dog:{src:'assets/sounds/dog.webm',clipSeconds:4,title:'Dog barking.webm',creator:'Dr. Nono YesMaybe',source:commonsFile('Dog barking.webm'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Cow:{src:'assets/sounds/cow.ogg',clipSeconds:2.2,title:'Mudchute cow 1.ogg',creator:'Secretlondon',source:commonsFile('Mudchute cow 1.ogg'),license:'CC BY-SA 3.0',licenseUrl:ccBySa3},
+  Lion:{src:'assets/sounds/lion.wav',clipSeconds:4,title:'Lionroar.wav',creator:'Jonathan Growcott, Alex Lobora, Andrew Markham, Charlotte E. Searle, Johan Wahlström, Matthew Wijers і Benno I. Simmons',source:commonsFile('Lionroar.wav'),license:'CC BY 4.0',licenseUrl:ccBy4,edited:true},
+  Wolf:{src:'assets/sounds/wolf.wav',clipSeconds:4,title:'11wolf.wav',creator:'Data Clock',source:commonsFile('11wolf.wav'),license:'CC BY 4.0',licenseUrl:ccBy4},
+  Donkey:{src:'assets/sounds/donkey.wav',clipSeconds:4,title:'157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav',creator:'felix.blume',source:commonsFile('157763 felix-blume a-donkey-is-braying-in-his-enclosure-in-south-of-france.wav'),license:'CC0',licenseUrl:cc0,edited:true},
+  Tiger:{src:'assets/sounds/tiger.wav',clipSeconds:4,title:'439280 schots angry-tiger.wav',creator:'schots',source:commonsFile('439280 schots angry-tiger.wav'),license:'CC0',licenseUrl:cc0,edited:true},
+  Squirrel:{src:'assets/sounds/squirrel.oga',clipSeconds:4,title:'A three-striped palm squirrel (Funambulus palmarum) chirping 16January2015.oga',creator:'Subhashish Panigrahi',source:commonsFile('A three-striped palm squirrel (Funambulus palmarum) chirping 16January2015.oga'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Owl:{src:'assets/sounds/owl.mp3',clipSeconds:4,title:'Owl hoot',creator:'freemaster2',source:'https://freesound.org/people/freemaster2/sounds/385097',license:'CC BY 4.0',licenseUrl:ccBy4},
+  Duckling:{src:'assets/sounds/duckling.ogg',clipSeconds:4,title:'Anas platyrhynchos - Mallard - XC112828.ogg',creator:'Jonathon Jongsma',source:commonsFile('Anas platyrhynchos - Mallard - XC112828.ogg'),license:'CC BY-SA 3.0',licenseUrl:ccBySa3},
+  Gosling:{src:'assets/sounds/gosling.mp3',clipSeconds:4,title:'Anser anser - Greylag Goose XC436358.mp3',creator:'Joost van Bruggen',source:commonsFile('Anser anser - Greylag Goose XC436358.mp3'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Fox:{src:'assets/sounds/fox.ogg',clipSeconds:4,title:'Bellender Fuchs.ogg',creator:'Jugrü',source:commonsFile('Bellender Fuchs.ogg'),license:'CC BY-SA 3.0',licenseUrl:ccBySa3},
+  Boar:{src:'assets/sounds/boar.ogg',clipSeconds:4,title:'Boar.Grwls(1).ogg',creator:'GrWolf1129',source:commonsFile('Boar.Grwls(1).ogg'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Stork:{src:'assets/sounds/stork.ogg',clipSeconds:4,title:'Ciconia ciconia bill-clattering.ogg',creator:'felix.blume',source:commonsFile('Ciconia ciconia bill-clattering.ogg'),license:'CC BY-SA 3.0',licenseUrl:ccBySa3},
+  Monkey:{src:'assets/sounds/monkey.ogg',clipSeconds:4,title:'Gibbon Rehabilitation Project - Phuket - 20131029 - Cris de singes 1.ogg',creator:'Clément Bucco-Lechat',source:commonsFile('Gibbon Rehabilitation Project - Phuket - 20131029 - Cris de singes 1.ogg'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Hyena:{src:'https://upload.wikimedia.org/wikipedia/commons/c/cc/Giggling_call_of_a_spotted_hyena_%28Crocuta_crocuta%29_-_1472-6785-10-9-S1.oga',clipSeconds:4,title:'Giggling call of a spotted hyena (Crocuta crocuta) - 1472-6785-10-9-S1.oga',creator:'Mathevon N, Koralek A, Weldele M, Glickman S, Theunissen',source:commonsFile('Giggling call of a spotted hyena (Crocuta crocuta) - 1472-6785-10-9-S1.oga'),license:'CC BY 2.0',licenseUrl:'https://creativecommons.org/licenses/by/2.0/'},
+  Giraffe:{src:'https://upload.wikimedia.org/wikipedia/commons/3/3b/Giraffe_grunt.oga',clipSeconds:4,title:'Giraffe grunt.oga',creator:'Anton Baotic, Florian Sicks, Angela S. Stoeger',source:commonsFile('Giraffe grunt.oga'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Goat:{src:'https://upload.wikimedia.org/wikipedia/commons/b/bc/Herd_of_goats_bleating.ogg',clipSeconds:4,title:'Herd of goats bleating.ogg',creator:'Stephan',source:commonsFile('Herd of goats bleating.ogg'),license:'Public domain',licenseUrl:publicDomain},
+  Lemur:{src:'https://upload.wikimedia.org/wikipedia/commons/9/9a/Lemur_catta--cackle1.ogg',clipSeconds:4,title:'Lemur catta--cackle1.ogg',creator:'Joseph M. Macedonia',source:commonsFile('Lemur catta--cackle1.ogg'),license:'CC BY-SA 3.0',licenseUrl:ccBySa3},
+  Deer:{src:'https://upload.wikimedia.org/wikipedia/commons/c/c8/Male_roe_deer_growl.ogg',clipSeconds:4,title:'Male roe deer growl.ogg',creator:'1bumer',source:commonsFile('Male roe deer growl.ogg'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Chick:{src:'assets/sounds/chick.mp3',clipSeconds:4,title:'Chicks Peep',creator:'GB01',source:'https://freesound.org/people/GB01/sounds/150298',license:'CC BY 4.0',licenseUrl:ccBy4},
+  Sheep:{src:'https://upload.wikimedia.org/wikipedia/commons/1/13/Sheep_bleating.ogg',clipSeconds:4,title:'Sheep bleating.ogg',creator:'earthcalling',source:commonsFile('Sheep bleating.ogg'),license:'Public domain',licenseUrl:publicDomain},
+  Parrot:{src:'https://upload.wikimedia.org/wikipedia/commons/0/05/Psittacara_erythrogenys_-_Red_masked_Parakeet.wav',clipSeconds:4,title:'Psittacara erythrogenys - Red masked Parakeet.wav',creator:'Igor Lazo',source:commonsFile('Psittacara erythrogenys - Red masked Parakeet.wav'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Horse:{src:'https://upload.wikimedia.org/wikipedia/commons/c/c6/Segregation-of-information-about-emotional-arousal-and-valence-in-horse-whinnies-srep09989-s2.oga',clipSeconds:4,title:'Segregation-of-information-about-emotional-arousal-and-valence-in-horse-whinnies-srep09989-s2.oga',creator:'Briefer E et al.',source:commonsFile('Segregation-of-information-about-emotional-arousal-and-valence-in-horse-whinnies-srep09989-s2.oga'),license:'CC BY 4.0',licenseUrl:ccBy4},
+  Hedgehog:{src:'https://upload.wikimedia.org/wikipedia/commons/2/27/Sleeping_Hegehog.ogg',clipSeconds:4,title:'Sleeping Hegehog.ogg',creator:'Fiver, der Hellseher',source:commonsFile('Sleeping Hegehog.ogg'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Otter:{src:'https://upload.wikimedia.org/wikipedia/commons/1/16/Smooth-coated_otter_sound.wav',clipSeconds:4,title:'Smooth-coated otter sound.wav',creator:'Ganesh Mohan T',source:commonsFile('Smooth-coated otter sound.wav'),license:'CC BY-SA 4.0',licenseUrl:ccBySa4},
+  Penguin:{src:'https://upload.wikimedia.org/wikipedia/commons/2/29/Vocal-individuality-cues-in-the-African-penguin-%28Spheniscus-demersus%29-a-source-filter-theory-srep17255-s2.oga',clipSeconds:4,title:'Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga',creator:'Favaro L et al.',source:commonsFile('Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga'),license:'CC BY 4.0',licenseUrl:ccBy4},
+  Bear:{src:'https://upload.wikimedia.org/wikipedia/commons/0/08/Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_001.mp3',clipSeconds:4,title:'Yellowstone sound library - Grizzly Bear Eating - 001.mp3',creator:'NPS & MSU Acoustic Atlas / Jennifer Jerrett',source:commonsFile('Yellowstone sound library - Grizzly Bear Eating - 001.mp3'),license:'Public domain',licenseUrl:publicDomain}
+};
+const audioCreditsList=document.getElementById('audio-credits-list');
+Object.values(animalSounds).forEach(sound=>{
+  const item=document.createElement('li');
+  const sourceLink=document.createElement('a');
+  sourceLink.href=sound.source;
+  sourceLink.target='_blank';
+  sourceLink.rel='noopener noreferrer';
+  sourceLink.textContent=sound.title+' — '+sound.creator;
+  const licenseLink=document.createElement('a');
+  licenseLink.href=sound.licenseUrl;
+  licenseLink.target='_blank';
+  licenseLink.rel='noopener noreferrer';
+  licenseLink.textContent=sound.license;
+  item.appendChild(sourceLink);
+  item.appendChild(document.createTextNode(' · '));
+  item.appendChild(licenseLink);
+  if(sound.edited)item.appendChild(document.createTextNode(' · фрагмент обрізано для відтворення'));
+  audioCreditsList.appendChild(item);
+});
+let activeAudio;
+let playbackId=0;
+function playAnimalSound(uk,en,id){
+  const sound=animalSounds[en];
+  if(!sound){
+    pronunciationStatus.textContent=uk+' — '+en+'. Запису звуку цієї тваринки поки немає.';
+    return;
+  }
+  const audio=new Audio(sound.src);
+  activeAudio=audio;
+  const finished=()=>{
+    if(id===playbackId)pronunciationStatus.textContent=uk+' — '+en+': звук тваринки.';
   };
-  utterance.onerror=event=>{
-    if(activeUtterance===utterance&&event.error!=='canceled'){
-      pronunciationStatus.textContent='Не вдалося відтворити вимову. Перевірте налаштування озвучення браузера.';
+  audio.addEventListener('ended',finished,{once:true});
+  const stopAtLimit=()=>{
+    if(id===playbackId&&audio.currentTime>=sound.clipSeconds){
+      audio.pause();
+      audio.removeEventListener('timeupdate',stopAtLimit);
+      finished();
     }
   };
-  speechSynthesis.cancel();
-  pronunciationStatus.textContent='Відтворюємо: '+name;
+  audio.addEventListener('timeupdate',stopAtLimit);
+  audio.addEventListener('error',()=>{
+    if(id===playbackId)pronunciationStatus.textContent='Не вдалося відтворити звук: '+uk+' — '+en+'.';
+  },{once:true});
+  pronunciationStatus.textContent='Звук тваринки: '+uk+' — '+en+'.';
+  audio.play().catch(error=>{
+    if(id===playbackId){
+      console.error('Unable to play animal sound.',error);
+      pronunciationStatus.textContent='Не вдалося відтворити звук: '+uk+' — '+en+'.';
+    }
+  });
+}
+function speakAnimalName(name,language,id,onComplete){
+  if(id!==playbackId)return;
+  const utterance=new SpeechSynthesisUtterance(name);
+  utterance.lang=language;
+  const voice=speechSynthesis.getVoices().find(item=>item.lang.toLowerCase().startsWith(language.slice(0,2)));
+  if(voice)utterance.voice=voice;
+  utterance.onend=()=>{if(id===playbackId)onComplete()};
+  utterance.onerror=()=>{if(id===playbackId)onComplete()};
   speechSynthesis.speak(utterance);
+}
+function playAnimal(uk,en){
+  playbackId++;
+  const id=playbackId;
+  if(speechSupported)speechSynthesis.cancel();
+  if(activeAudio){activeAudio.pause();activeAudio=null}
+  pronunciationStatus.textContent=uk+' — '+en+'.';
+  if(speechSupported){
+    speakAnimalName(uk,'uk-UA',id,()=>speakAnimalName(en,'en-US',id,()=>playAnimalSound(uk,en,id)));
+  }else{
+    pronunciationStatus.textContent=uk+' — '+en+'. Озвучення назв недоступне в цьому браузері.';
+    playAnimalSound(uk,en,id);
+  }
 }
 S.forEach(s=>s.a.split(',').forEach(animal=>{
   const [uk,en]=animal.split('|');
   const button=document.createElement('button');
   button.type='button';
   button.className='pronunciation-animal';
-  button.textContent=uk;
-  button.setAttribute('aria-label',uk+' — англійською '+en);
+  button.textContent=uk+(animalSounds[en]?' 🔊':'');
+  button.setAttribute('aria-label',uk+' — '+en+(animalSounds[en]?'. Є запис звуку тваринки.':'.'));
   button.style.background=s.g;
   button.style.color=s.fg;
-  button.disabled=!speechSupported;
-  button.addEventListener('click',()=>speakAnimal(en));
+  button.addEventListener('click',()=>playAnimal(uk,en));
   animalButtons.appendChild(button);
 }));
 if(!speechSupported){
-  pronunciationStatus.textContent='Озвучення не підтримується цим браузером.';
+  pronunciationStatus.textContent='Назви відображаються на кнопках; у цьому браузері немає озвучення.';
 }
 const taskCount=T.reduce((total,category)=>total+category[1].length,0);
 const taskLevels=[
