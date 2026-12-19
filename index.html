@@ -212,7 +212,7 @@ draw();
 
 const G=[
 ['1. 💬 Розкажи','Розкладіть картки запитаннями догори або роздайте їх гравцям. Якщо дітей більше ніж троє, кожен обирає картку й відповідає на її запитання. Якщо дітей троє або менше, можете витягнути одну картку, щоб усі по черзі відповіли на її запитання.'],
-['2. 🐾 Вивчаємо тваринок','Для малюків розглядайте картки по одній: називайте тваринку й просіть повторити її назву. <strong class="pronunciation-hint">Натисніть на тваринку: спершу почуєте її назву українською, потім англійською, а для 28 із 56 тваринок — ще й справжній звук. Шукайте значок 🔊.</strong> Обговоріть, де вона живе, що їсть і які звуки видає.'],
+['2. 🐾 Вивчаємо тваринок','Для малюків розглядайте картки по одній: називайте тваринку й просіть повторити її назву. <strong class="pronunciation-hint">Натисніть на тваринку, щоб почути її назву українською, а потім англійською.</strong> Обговоріть, де вона живе, що їсть і які звуки видає.'],
 ['3. Хто зник?','Розклади 5–8 карток і запам’ятай їх. Заплющ очі, а дорослий прибере одну картку. Яка тваринка зникла?'],
 ['4. Пантоміма','Покажи тваринку без слів або лише звуками, які вона видає. Інші вгадують, хто це.'],
 ['5. Вгадай, хто я','Витягни картку, не дивлячись на неї, і покажи іншим. Став питання, на які можна відповісти лише «так» чи «ні»: «Я маю роги?», «У мене є крила?». Вгадай, яка ти тваринка.'],
@@ -220,6 +220,7 @@ const G=[
 ['7. English Zoo','Ведучий читає англійську назву (fox, bear, owl), а гравці шукають цю тваринку. Хто знайшов першим, забирає картку. Для старших — навпаки: назви тваринку англійською.'],
 ['8. Тваринний аукціон','Ведучий виставляє картку і рахує до 10, а гравці тим часом називають цікаві факти про цю тваринку. Хто назвав факт останнім, забирає картку. Перемагає найбільша колекція.'],
 ['9. Інтерв’ю з тваринкою','Витягни картку і стань цією тваринкою. Інші беруть інтерв’ю: «Що ти їси?», «Де живеш?», «Чому в тебе такий светр?». Наприкінці постав усім запитання зі звороту своєї картки.']];
+const animalSoundsEnabled=false;
 const T=[
 ['Уважні очі',['Знайди 5 тваринок із чорним носиком.','Знайди 5 тваринок, у яких носик рожевий або коричневий.','Знайди тваринок в однакових светрах.','Знайди светри, у яких є зелена смужка.','Знайди тваринку, яка замість светра вдягнула шарф.','Знайди светр, на якому немає жодної смужки.','Знайди 3 тваринок з ріжками.','Знайди тваринок з довгими вухами.','Знайди тваринок з дзьобом.','Знайди 5 тваринок, у яких на шерсті є смужки або плямки.','Знайди 5 тваринок, у яких видно хвіст.','Знайди 3 тваринки, які тримають лапки разом.','Знайди тих, хто усміхається і показує зубки.','Знайди тваринок з чубчиком.','Обери найпухнастішу тваринку.']],
 ['Сліди',['Знайди однакові сліди.','Знайди всі сліди-копитця.','Знайди сліди з кігтиками.','Знайди пташині сліди.','Знайди слід, який не схожий ні на який інший.','Знайди слід, схожий на людську долоню.']],
@@ -227,12 +228,20 @@ const T=[
 ['Що ти знаєш про тварин',['Розділи тваринок на свійських і диких.','Знайди тих, хто живе в Україні.','Знайди тих, хто живе там, де дуже холодно.','Знайди тих, хто живе в жарких країнах.','Знайди тих, хто вміє плавати.','Знайди птахів.','Знайди тих, хто спить усю зиму.','Знайди тих, хто живе в норі.','Збери всіх тваринок, яких можна побачити на фермі.','Збери всю котячу родину.','Збери всіх ведмедів.','Знайди тварин, які стрибають.','Знайди всіх тварин, яких ти бачив на власні очі.','Знайди тваринок, які їдять траву.','Знайди чорно-білих тваринок.','Знайди дитинчат (гусеня, курча, каченя) і придумай, як звуть дитинчат інших тваринок.','Знайди тварин, які їдять горішки.','Знайди тварин, які живуть на деревах.','Знайди тварин, які живуть у воді.']],
 ['Слова і букви',['Знайди всіх тваринок на букву «К».','Розклади кілька карток за алфавітом.','Знайди тваринку з найкоротшою і з найдовшою назвою.','Знайди тваринок, які схоже звучать англійською та українською.','Знайди всіх тваринок, назва яких починається на голосну букву.','Знайди тваринок, назва яких англійською складається з 3-х букв.','Знайди тваринок, назва яких закінчується на Ь.','Знайди тварин, у назві яких є буква Б.']]];
 const taskChallenge='<details class="game task-game" name="games"><summary>10. 🧩 50 завдань</summary><div class="task-challenge"><p class="sub">Виконуй завдання, відмічай їх і стеж за своїм прогресом. Рівні складності орієнтовні.</p><div class="task-progress"><label class="task-progress-label" id="task-progress-label" for="task-progress">Виконано 0 із 50 завдань</label><progress id="task-progress" max="50" value="0">0%</progress></div><p class="task-storage-status" id="task-storage-status" role="status" aria-live="polite"></p><div class="tasks" id="tasks"></div></div></details>';
-const gameItems=G.map((g,i)=>'<details class="game" name="games"><summary>'+g[0]+'</summary><p>'+g[1]+'</p>'+(i===1?'<div class="pronunciation"><div class="pronunciation-animals" id="animal-pronunciation" role="group" aria-label="Натисніть на тваринку, щоб почути її назву українською, англійською і, де доступно, звук"></div><p class="pronunciation-status" id="pronunciation-status" role="status" aria-live="polite"></p><details class="audio-credits"><summary>Джерела й ліцензії звуків</summary><ul id="audio-credits-list"></ul></details></div>':'')+'</details>');
+const gameItems=G.map((g,i)=>'<details class="game" name="games"><summary>'+g[0]+'</summary><p>'+g[1]+'</p>'+(i===1?'<div class="pronunciation"><div class="pronunciation-animals" id="animal-pronunciation" role="group" aria-label="Натисніть на тваринку, щоб почути її назву українською та англійською"></div><p class="pronunciation-status" id="pronunciation-status" role="status" aria-live="polite"></p>'+(animalSoundsEnabled?'<details class="audio-credits"><summary>Джерела й ліцензії звуків</summary><ul id="audio-credits-list"></ul></details>':'')+'</div>':'')+'</details>');
 gameItems.push(taskChallenge);
 document.getElementById('games').innerHTML=gameItems.join('');
 const animalButtons=document.getElementById('animal-pronunciation');
 const pronunciationStatus=document.getElementById('pronunciation-status');
-const speechSupported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+const speechSynthesisApi=window.speechSynthesis||window.webkitSpeechSynthesis;
+const SpeechUtterance=window.SpeechSynthesisUtterance||window.webkitSpeechSynthesisUtterance;
+const speechSupported=Boolean(speechSynthesisApi&&SpeechUtterance&&typeof speechSynthesisApi.speak==='function');
+let speechVoices=[];
+if(speechSupported&&typeof speechSynthesisApi.getVoices==='function'){
+  const updateSpeechVoices=()=>{speechVoices=speechSynthesisApi.getVoices()||[]};
+  updateSpeechVoices();
+  if(typeof speechSynthesisApi.addEventListener==='function')speechSynthesisApi.addEventListener('voiceschanged',updateSpeechVoices);
+}
 const commonsFile=title=>'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(title).replace(/%20/g,'_');
 const cc0='https://creativecommons.org/publicdomain/zero/1.0/';
 const ccBy4='https://creativecommons.org/licenses/by/4.0/';
@@ -269,28 +278,31 @@ const animalSounds={
   Penguin:{src:'https://upload.wikimedia.org/wikipedia/commons/2/29/Vocal-individuality-cues-in-the-African-penguin-%28Spheniscus-demersus%29-a-source-filter-theory-srep17255-s2.oga',clipSeconds:4,title:'Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga',creator:'Favaro L et al.',source:commonsFile('Vocal-individuality-cues-in-the-African-penguin-(Spheniscus-demersus)-a-source-filter-theory-srep17255-s2.oga'),license:'CC BY 4.0',licenseUrl:ccBy4},
   Bear:{src:'https://upload.wikimedia.org/wikipedia/commons/0/08/Yellowstone_sound_library_-_Grizzly_Bear_Eating_-_001.mp3',clipSeconds:4,title:'Yellowstone sound library - Grizzly Bear Eating - 001.mp3',creator:'NPS & MSU Acoustic Atlas / Jennifer Jerrett',source:commonsFile('Yellowstone sound library - Grizzly Bear Eating - 001.mp3'),license:'Public domain',licenseUrl:publicDomain}
 };
-const audioCreditsList=document.getElementById('audio-credits-list');
-Object.values(animalSounds).forEach(sound=>{
-  const item=document.createElement('li');
-  const sourceLink=document.createElement('a');
-  sourceLink.href=sound.source;
-  sourceLink.target='_blank';
-  sourceLink.rel='noopener noreferrer';
-  sourceLink.textContent=sound.title+' — '+sound.creator;
-  const licenseLink=document.createElement('a');
-  licenseLink.href=sound.licenseUrl;
-  licenseLink.target='_blank';
-  licenseLink.rel='noopener noreferrer';
-  licenseLink.textContent=sound.license;
-  item.appendChild(sourceLink);
-  item.appendChild(document.createTextNode(' · '));
-  item.appendChild(licenseLink);
-  if(sound.edited)item.appendChild(document.createTextNode(' · фрагмент обрізано для відтворення'));
-  audioCreditsList.appendChild(item);
-});
+if(animalSoundsEnabled){
+  const audioCreditsList=document.getElementById('audio-credits-list');
+  Object.values(animalSounds).forEach(sound=>{
+    const item=document.createElement('li');
+    const sourceLink=document.createElement('a');
+    sourceLink.href=sound.source;
+    sourceLink.target='_blank';
+    sourceLink.rel='noopener noreferrer';
+    sourceLink.textContent=sound.title+' — '+sound.creator;
+    const licenseLink=document.createElement('a');
+    licenseLink.href=sound.licenseUrl;
+    licenseLink.target='_blank';
+    licenseLink.rel='noopener noreferrer';
+    licenseLink.textContent=sound.license;
+    item.appendChild(sourceLink);
+    item.appendChild(document.createTextNode(' · '));
+    item.appendChild(licenseLink);
+    if(sound.edited)item.appendChild(document.createTextNode(' · фрагмент обрізано для відтворення'));
+    audioCreditsList.appendChild(item);
+  });
+}
 let activeAudio;
 let playbackId=0;
 function playAnimalSound(uk,en,id){
+  if(!animalSoundsEnabled)return;
   const sound=animalSounds[en];
   if(!sound){
     pronunciationStatus.textContent=uk+' — '+en+'. Запису звуку цієї тваринки поки немає.';
@@ -321,27 +333,39 @@ function playAnimalSound(uk,en,id){
     }
   });
 }
-function speakAnimalName(name,language,id,onComplete){
-  if(id!==playbackId)return;
-  const utterance=new SpeechSynthesisUtterance(name);
+function createAnimalUtterance(name,language,id){
+  const utterance=new SpeechUtterance(name);
   utterance.lang=language;
-  const voice=speechSynthesis.getVoices().find(item=>item.lang.toLowerCase().startsWith(language.slice(0,2)));
+  const voice=speechVoices.find(item=>typeof item.lang==='string'&&item.lang.toLowerCase().startsWith(language.slice(0,2)));
   if(voice)utterance.voice=voice;
-  utterance.onend=()=>{if(id===playbackId)onComplete()};
-  utterance.onerror=()=>{if(id===playbackId)onComplete()};
-  speechSynthesis.speak(utterance);
+  utterance.onerror=event=>{
+    if(id!==playbackId||event.error==='canceled'||event.error==='interrupted')return;
+    console.error('Unable to speak animal name.',event.error);
+    pronunciationStatus.textContent='Не вдалося озвучити назву. Перевірте гучність і налаштування озвучення пристрою.';
+  };
+  return utterance;
 }
 function playAnimal(uk,en){
   playbackId++;
   const id=playbackId;
-  if(speechSupported)speechSynthesis.cancel();
+  if(speechSupported&&(speechSynthesisApi.speaking||speechSynthesisApi.pending))speechSynthesisApi.cancel();
   if(activeAudio){activeAudio.pause();activeAudio=null}
   pronunciationStatus.textContent=uk+' — '+en+'.';
   if(speechSupported){
-    speakAnimalName(uk,'uk-UA',id,()=>speakAnimalName(en,'en-US',id,()=>playAnimalSound(uk,en,id)));
+    const ukrainianName=createAnimalUtterance(uk,'uk-UA',id);
+    const englishName=createAnimalUtterance(en,'en-US',id);
+    englishName.onend=()=>{if(id===playbackId&&animalSoundsEnabled)playAnimalSound(uk,en,id)};
+    try{
+      speechSynthesisApi.speak(ukrainianName);
+      speechSynthesisApi.speak(englishName);
+      if(typeof speechSynthesisApi.resume==='function')speechSynthesisApi.resume();
+    }catch(error){
+      console.error('Unable to start animal name speech.',error);
+      pronunciationStatus.textContent='Не вдалося озвучити назви. Перевірте гучність і налаштування озвучення пристрою.';
+    }
   }else{
     pronunciationStatus.textContent=uk+' — '+en+'. Озвучення назв недоступне в цьому браузері.';
-    playAnimalSound(uk,en,id);
+    if(animalSoundsEnabled)playAnimalSound(uk,en,id);
   }
 }
 S.forEach(s=>s.a.split(',').forEach(animal=>{
@@ -349,8 +373,9 @@ S.forEach(s=>s.a.split(',').forEach(animal=>{
   const button=document.createElement('button');
   button.type='button';
   button.className='pronunciation-animal';
-  button.textContent=uk+(animalSounds[en]?' 🔊':'');
-  button.setAttribute('aria-label',uk+' — '+en+(animalSounds[en]?'. Є запис звуку тваринки.':'.'));
+  const hasSound=animalSoundsEnabled&&Boolean(animalSounds[en]);
+  button.textContent=uk+(hasSound?' 🔊':'');
+  button.setAttribute('aria-label',uk+' — '+en+(hasSound?'. Є запис звуку тваринки.':'.'));
   button.style.background=s.g;
   button.style.color=s.fg;
   button.addEventListener('click',()=>playAnimal(uk,en));
